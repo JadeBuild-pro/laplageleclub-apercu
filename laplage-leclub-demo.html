@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Plage Le Club — Bordeaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@0,400;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17110d;
+    --ink-2:#1f1712;
+    --wine:#4a1620;
+    --wine-2:#2c0d13;
+    --ember:#e2622b;
+    --gold:#cba135;
+    --cream:#f3e9d8;
+    --stone:#948a7c;
+    --line: rgba(243,233,216,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Manrope', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--ember); color:var(--ink);}
+  a{color:inherit;}
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:5; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(23,17,13,0.9), transparent);
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:.12em;
+  }
+  header .mark{font-size:1.3rem; color:var(--cream);}
+  header .mark span{color:var(--ember);}
+  nav{display:flex; gap:28px; font-size:.85rem;}
+  nav a{text-decoration:none; opacity:.85; transition:opacity .2s, color .2s;}
+  nav a:hover{opacity:1; color:var(--gold);}
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:120px 6vw 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 15%, rgba(226,98,43,0.20), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(74,22,32,0.55), transparent 70%),
+      linear-gradient(180deg, var(--ink) 0%, var(--wine-2) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:38%;
+    background:
+      linear-gradient(180deg, transparent, rgba(23,17,13,0.9) 80%),
+      repeating-linear-gradient(90deg, rgba(148,138,124,0.10) 0 2px, transparent 2px 60px);
+    opacity:.7;
+  }
+  .river{
+    position:absolute; bottom:0; left:0; right:0; height:22%;
+    background:linear-gradient(180deg, rgba(203,161,53,0.08), rgba(23,17,13,1));
+  }
+  .river::after{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(100deg, transparent 0 40px, rgba(226,98,43,0.10) 40px 42px);
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer{ to{ background-position:200px 0; } }
+
+  .eyebrow{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    letter-spacing:.06em; color:var(--gold); font-size:1.05rem; margin-bottom:18px;
+    opacity:0; animation:rise .9s ease forwards .1s;
+  }
+  h1.title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(3.4rem, 11vw, 8.5rem);
+    line-height:.92; letter-spacing:.01em;
+    color:var(--cream);
+    text-shadow:0 0 40px rgba(226,98,43,0.25);
+    opacity:0; animation:rise 1s ease forwards .25s;
+  }
+  h1.title em{
+    font-style:normal; color:var(--ember);
+  }
+  .hero-sub{
+    max-width:520px; margin:26px auto 0; font-size:1.05rem; color:var(--stone);
+    opacity:0; animation:rise .9s ease forwards .45s;
+  }
+  .hero-cta{
+    display:flex; gap:16px; margin-top:38px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation:rise .9s ease forwards .6s;
+  }
+  .btn{
+    font-family:'Manrope'; font-weight:700; font-size:.85rem; letter-spacing:.05em;
+    text-transform:uppercase; text-decoration:none; padding:15px 30px; border-radius:2px;
+    transition:transform .25s ease, box-shadow .25s ease;
+    display:inline-block;
+  }
+  .btn-fill{background:var(--ember); color:var(--ink);}
+  .btn-fill:hover{transform:translateY(-3px); box-shadow:0 10px 24px rgba(226,98,43,0.35);}
+  .btn-line{border:1px solid var(--line); color:var(--cream);}
+  .btn-line:hover{border-color:var(--gold); color:var(--gold); transform:translateY(-3px);}
+
+  @keyframes rise{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+
+  /* MARQUEE / SIGNATURE OPEN SIGN */
+  .marquee-wrap{
+    position:relative; z-index:2; margin-top:56px; width:100%; max-width:720px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:14px 0; overflow:hidden;
+    opacity:0; animation:rise .9s ease forwards .75s;
+  }
+  .marquee-track{
+    display:flex; gap:48px; white-space:nowrap;
+    animation: scrollx 16s linear infinite;
+    font-family:'Bebas Neue'; letter-spacing:.15em; font-size:.95rem; color:var(--gold);
+  }
+  .marquee-track span{display:flex; align-items:center; gap:10px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--ember); box-shadow:0 0 10px 2px rgba(226,98,43,0.7); animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{opacity:.4;} 50%{opacity:1;} }
+  @keyframes scrollx{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  section{padding:110px 6vw; position:relative;}
+  .eyebrow-sm{
+    font-family:'Fraunces', serif; font-style:italic; color:var(--gold);
+    font-size:.95rem; margin-bottom:12px; display:block;
+  }
+  h2{
+    font-family:'Bebas Neue'; font-size:clamp(2.2rem, 5vw, 3.6rem);
+    letter-spacing:.02em; line-height:1; margin-bottom:26px;
+  }
+  p.lede{max-width:620px; color:var(--stone); font-size:1.08rem; line-height:1.7;}
+
+  /* ABOUT */
+  .about{
+    background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center;
+  }
+  .about-visual{
+    position:relative; aspect-ratio:4/5; border-radius:2px; overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(226,98,43,0.5), transparent 55%),
+      radial-gradient(circle at 70% 80%, rgba(203,161,53,0.35), transparent 55%),
+      linear-gradient(160deg, var(--wine) 0%, var(--ink) 70%);
+    border:1px solid var(--line);
+  }
+  .about-visual::before{
+    content:"LA PLAGE"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue'; font-size:3.2rem; color:rgba(243,233,216,0.06); letter-spacing:.08em;
+    text-align:center; padding:20px;
+  }
+  .about-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:28px;}
+  .tag{
+    border:1px solid var(--line); padding:8px 16px; font-size:.78rem; letter-spacing:.04em;
+    color:var(--stone); border-radius:999px; text-transform:uppercase;
+  }
+
+  /* INFO STRIP */
+  .info-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .info-cell{background:var(--ink); padding:34px 26px;}
+  .info-cell .label{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;}
+  .info-cell .value{font-family:'Fraunces'; font-size:1.15rem; color:var(--cream);}
+  .info-cell .value small{display:block; font-family:'Manrope'; font-size:.82rem; color:var(--stone); margin-top:4px; font-weight:500;}
+
+  /* EVENTS */
+  .events{background:var(--ink);}
+  .events-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-top:44px;
+  }
+  .event-card{
+    position:relative; border:1px solid var(--line); padding:32px 24px 26px;
+    background:linear-gradient(160deg, rgba(74,22,32,0.4), rgba(23,17,13,0.2));
+    transition:transform .3s ease, border-color .3s ease;
+    overflow:hidden;
+  }
+  .event-card::after{
+    content:""; position:absolute; top:-40%; right:-30%; width:70%; height:80%;
+    background:radial-gradient(circle, rgba(226,98,43,0.35), transparent 70%);
+    filter:blur(10px); transition:opacity .4s ease; opacity:.5;
+  }
+  .event-card:hover{transform:translateY(-6px); border-color:var(--ember);}
+  .event-card:hover::after{opacity:1;}
+  .event-tag{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ember); position:relative; z-index:1;}
+  .event-title{font-family:'Fraunces'; font-size:1.55rem; margin:12px 0 10px; position:relative; z-index:1;}
+  .event-desc{color:var(--stone); font-size:.92rem; line-height:1.6; position:relative; z-index:1;}
+  .event-date{margin-top:18px; font-family:'Bebas Neue'; letter-spacing:.08em; color:var(--gold); font-size:.95rem; position:relative; z-index:1;}
+
+  /* HOURS TICKER (signature) */
+  .hours{
+    background:var(--wine-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .hours-inner{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:40px;}
+  .hours-table{list-style:none; display:flex; flex-direction:column; gap:9px; min-width:280px;}
+  .hours-table li{
+    display:flex; justify-content:space-between; font-family:'Manrope'; font-size:.98rem;
+    padding-bottom:9px; border-bottom:1px dashed var(--line); color:var(--stone);
+  }
+  .hours-table li span:last-child{color:var(--cream); font-weight:600;}
+  .glow-badge{
+    display:inline-flex; align-items:center; gap:10px; padding:16px 26px;
+    border:1px solid var(--gold); color:var(--gold); font-family:'Bebas Neue';
+    letter-spacing:.1em; font-size:1.05rem;
+    box-shadow:0 0 0 rgba(203,161,53,0.4); animation:glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 0px rgba(203,161,53,0.15);}
+    50%{box-shadow:0 0 26px rgba(203,161,53,0.35);}
+  }
+
+  /* CONTACT */
+  .contact{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+    background:var(--ink-2);
+  }
+  .contact-list{list-style:none; display:flex; flex-direction:column; gap:22px; margin-top:30px;}
+  .contact-list li{display:flex; gap:16px; align-items:flex-start; font-size:1rem;}
+  .contact-list .ic{
+    width:34px; height:34px; border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--ember); font-size:.9rem;
+  }
+  .contact-list a{text-decoration:none; color:var(--cream);}
+  .contact-list a:hover{color:var(--gold);}
+  .map-box{
+    border:1px solid var(--line); min-height:340px; position:relative; overflow:hidden;
+    background:
+      linear-gradient(135deg, rgba(74,22,32,0.5), rgba(23,17,13,0.9)),
+      repeating-linear-gradient(45deg, rgba(148,138,124,0.06) 0 2px, transparent 2px 26px);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; gap:10px; padding:30px;
+  }
+  .map-box .pin{width:14px; height:14px; background:var(--ember); border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 0 20px 4px rgba(226,98,43,0.5);}
+  .map-box span{font-family:'Bebas Neue'; letter-spacing:.06em; font-size:1.1rem; color:var(--cream);}
+  .map-box small{color:var(--stone); font-size:.82rem;}
+
+  footer{
+    padding:50px 6vw 40px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;
+    font-size:.82rem; color:var(--stone);
+  }
+  footer .demo-note{
+    font-family:'Manrope'; font-size:.78rem; color:var(--stone); opacity:.75;
+  }
+  footer .demo-note strong{color:var(--gold);}
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width: 880px){
+    nav{display:none;}
+    .about, .contact{grid-template-columns:1fr;}
+    .info-strip{grid-template-columns:repeat(2,1fr);}
+    .events-grid{grid-template-columns:1fr;}
+    .hours-inner{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="mark">LA PLAGE <span>LE CLUB</span></div>
+  <nav>
+    <a href="#about">L'esprit</a>
+    <a href="#soirees">Soirées</a>
+    <a href="#horaires">Horaires</a>
+    <a href="#contact">Accès</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">— Quai de Paludate, Bordeaux —</div>
+  <h1 class="title">LA PLAGE<br><em>LE CLUB</em></h1>
+  <p class="hero-sub">Danse et boîte de nuit au bord de la Garonne. Salle style entrepôt, terrasse couverte en pierre, DJ sets jusqu'au bout de la nuit.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-fill">Itinéraire</a>
+    <a href="#soirees" class="btn btn-line">Voir les soirées</a>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span><i class="dot"></i>OUVERT 7J/7</span>
+      <span>00H — 06H</span>
+      <span><i class="dot"></i>40 QUAI DE PALUDATE</span>
+      <span>ENTRÉE 10–20€</span>
+      <span><i class="dot"></i>OUVERT 7J/7</span>
+      <span>00H — 06H</span>
+      <span><i class="dot"></i>40 QUAI DE PALUDATE</span>
+      <span>ENTRÉE 10–20€</span>
+    </div>
+  </div>
+  <div class="river"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <span class="eyebrow-sm">L'esprit du lieu</span>
+    <h2>Un entrepôt sur<br>les quais, réinventé<br>en salle de nuit</h2>
+    <p class="lede">Murs en pierre, hauteur sous plafond d'entrepôt, terrasse couverte donnant sur la Garonne : La Plage Le Club fait vivre le Quai de Paludate depuis des soirées entières, entre sets DJ, concerts et thématiques événementielles.</p>
+    <div class="about-tags">
+      <span class="tag">Concerts</span>
+      <span class="tag">DJ sets</span>
+      <span class="tag">Terrasse couverte</span>
+      <span class="tag">Idéal pour danser</span>
+    </div>
+  </div>
+  <div class="about-visual reveal"></div>
+</section>
+
+<section class="info-strip reveal">
+  <div class="info-cell">
+    <span class="label">Adresse</span>
+    <div class="value">40 Quai de Paludate<br><small>33000 Bordeaux</small></div>
+  </div>
+  <div class="info-cell">
+    <span class="label">Téléphone</span>
+    <div class="value">06 82 57 88 37<br><small>Réservations & privatisation</small></div>
+  </div>
+  <div class="info-cell">
+    <span class="label">Tarif</span>
+    <div class="value">10 — 20 €<br><small>Selon soirée</small></div>
+  </div>
+  <div class="info-cell">
+    <span class="label">Ambiance</span>
+    <div class="value">Discothèque<br><small>Danse et boîte de nuit</small></div>
+  </div>
+</section>
+
+<section class="events" id="soirees">
+  <span class="eyebrow-sm reveal">Ce qui rythme la nuit</span>
+  <h2 class="reveal">Des soirées à thème,<br>toute l'année</h2>
+  <p class="lede reveal">Chaque semaine, une nouvelle ambiance : nuits DJ, soirées à thème, événements de fin d'année. Voici le genre de rendez-vous que La Plage Le Club propose à ses habitués.</p>
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <span class="event-tag">Soirée signature</span>
+      <div class="event-title">Sultanat La Plage</div>
+      <p class="event-desc">Une nuit orientale et flamboyante, décor immersif et line-up dédié, pour marquer les grands rendez-vous de l'année.</p>
+      <div class="event-date">Ouverture 23h30</div>
+    </div>
+    <div class="event-card reveal">
+      <span class="event-tag">Résidence DJ</span>
+      <div class="event-title">Nuits DJ & Live</div>
+      <p class="event-desc">Sets enchaînés jusqu'au bout de la nuit sur la piste entrepôt, avec des invités qui changent chaque semaine.</p>
+      <div class="event-date">Dès minuit</div>
+    </div>
+    <div class="event-card reveal">
+      <span class="event-tag">Sur la terrasse</span>
+      <div class="event-title">Le Sultana à La Plage</div>
+      <p class="event-desc">La terrasse couverte en pierre, vue Garonne, pour prolonger la soirée à un rythme plus doux avant de rejoindre le dancefloor.</p>
+      <div class="event-date">Ouverture ce soir</div>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="horaires">
+  <div class="hours-inner">
+    <div class="reveal">
+      <span class="eyebrow-sm">Horaires</span>
+      <h2>Ouvert toutes<br>les nuits</h2>
+      <ul class="hours-table">
+        <li><span>Dimanche</span><span>00h – 06h</span></li>
+        <li><span>Lundi</span><span>00h – 06h</span></li>
+        <li><span>Mardi</span><span>00h – 06h</span></li>
+        <li><span>Mercredi</span><span>00h – 06h</span></li>
+        <li><span>Jeudi</span><span>00h – 06h</span></li>
+        <li><span>Vendredi</span><span>00h – 06h</span></li>
+        <li><span>Samedi</span><span>00h – 06h</span></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="glow-badge">● OUVERT 7 SOIRS SUR 7</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="reveal">
+    <span class="eyebrow-sm">Nous trouver</span>
+    <h2>Sur les quais,<br>impossible à manquer</h2>
+    <ul class="contact-list">
+      <li><span class="ic">📍</span><div>40 Quai de Paludate<br>33000 Bordeaux</div></li>
+      <li><span class="ic">☎</span><a href="tel:0682578837">06 82 57 88 37</a></li>
+      <li><span class="ic">✉</span><a href="mailto:pat.lalan@orange.fr">pat.lalan@orange.fr</a></li>
+      <li><span class="ic">🌐</span><a href="http://www.laplage-leclub.fr/" target="_blank">laplage-leclub.fr</a></li>
+    </ul>
+  </div>
+  <div class="map-box reveal">
+    <div class="pin"></div>
+    <span>QUAI DE PALUDATE</span>
+    <small>Zone d'entrepôts festive au bord de la Garonne</small>
+  </div>
+</section>
+
+<footer>
+  <div>© La Plage Le Club — Bordeaux</div>
+  <div class="demo-note">Aperçu réalisé par <strong>Jade Build</strong> — jade.build.pro@gmail.com</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
